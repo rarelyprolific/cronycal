@@ -9,7 +9,7 @@ A perpetually unfinished web application to track which books I'm reading.
 
 ## Development
 
-- It should be an **ASP.NET Core 10** website.
+- It should be an **ASP.NET Core 11** website.
 - Use **ASP.NET Core Identity** to implement self-contained authn and authz.
 - Use **EF Core** with **SQL Server** for data persistence.
 - Use **Razor Pages** for UI or possibly **Vue.js** if I want SPA behaviours.
