@@ -17,7 +17,7 @@ namespace Cronycal
                     "Connection string 'DefaultConnection' not found."
                 );
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(connectionString)
+                options.UseSqlite(connectionString)
             );
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -27,6 +27,13 @@ namespace Cronycal
                 )
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddRazorPages();
+
+            var cronycalConnectionString =
+                builder.Configuration.GetConnectionString("Cronycal")
+                ?? throw new InvalidOperationException("Connection string 'Cronycal' not found.");
+            builder.Services.AddDbContext<BooksContext>(options =>
+                options.UseSqlite(cronycalConnectionString)
+            );
 
             var app = builder.Build();
 

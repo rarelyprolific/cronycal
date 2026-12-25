@@ -11,14 +11,10 @@ A perpetually unfinished web application to track which books I'm reading.
 
 - It should be an **ASP.NET Core 11** website.
 - Use **ASP.NET Core Identity** to implement self-contained authn and authz.
-- Use **EF Core** with **SQL Server** for data persistence.
+- Use **EF Core** with **SQLite** for data persistence.
 - Use **Razor Pages** for UI or possibly **Vue.js** if I want SPA behaviours.
 - Consider **Axios** as a possible alternative to plain "fetch" for AJAX requests.
 - Think about using **Tailwind CSS** for UI styling.
-
-## Hosting in Local Development
-
-- Use **SQL Server** container via **Docker Compose**.
 
 ## Code Quality
 
@@ -40,3 +36,5 @@ From `cd src/Cronycal/Cronycal`:
 - Remove migration: `dotnet ef migrations remove --context Cronycal.Data.BooksContext`
 
 - Script migration: `dotnet ef migrations script --idempotent --context Cronycal.Data.BooksContext`
+
+- Create/update the database directly: `dotnet ef database update --context Cronycal.Data.BooksContext`
