@@ -22,6 +22,8 @@ namespace Cronycal
 
             builder.Services.AddControllers();
 
+            builder.Services.AddOpenApi();
+
             // **** Build application ****
             var app = builder.Build();
 
@@ -29,6 +31,7 @@ namespace Cronycal
             if (app.Environment.IsDevelopment())
             {
                 app.UseMigrationsEndPoint();
+                app.MapOpenApi();
             }
             else
             {

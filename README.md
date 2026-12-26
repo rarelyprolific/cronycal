@@ -15,6 +15,10 @@ A perpetually unfinished web application to track which books I'm reading.
 - Consider **Axios** as a possible alternative to plain "fetch" for AJAX requests.
 - Think about using **Tailwind CSS** for UI styling.
 
+## API Specification
+
+Hosted at <https://[localurl]/openapi/v1.json> when running in development.
+
 ## Code Quality
 
 - Using **csharpier** to auto-format the C# code.
