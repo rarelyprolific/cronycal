@@ -14,7 +14,7 @@ namespace Cronycal
                 ?? throw new InvalidOperationException(
                     "Connection string 'CronycalDatabase' not found."
                 );
-            builder.Services.AddDbContext<BooksContext>(options =>
+            builder.Services.AddDbContext<CronycalContext>(options =>
                 options.UseSqlite(connectionString)
             );
 

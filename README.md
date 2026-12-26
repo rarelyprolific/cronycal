@@ -30,10 +30,10 @@ A perpetually unfinished web application to track which books I'm reading.
 
 From `cd src/Cronycal/Cronycal`:
 
-- Add migration: `dotnet ef migrations add Initial --context Cronycal.Data.BooksContext`
+- Add migration: `dotnet ef migrations add Initial`
 
-- Remove migration: `dotnet ef migrations remove --context Cronycal.Data.BooksContext`
+- Remove migration: `dotnet ef migrations remove`
 
-- Script migration: `dotnet ef migrations script --idempotent --context Cronycal.Data.BooksContext`
+- Script migration: `dotnet ef migrations script --idempotent`
 
-- Create/update the database directly: `dotnet ef database update --context Cronycal.Data.BooksContext`
+- Create/update the database directly: `dotnet ef database update`

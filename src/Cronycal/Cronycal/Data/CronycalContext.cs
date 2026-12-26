@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Cronycal.Data;
 
-public class BooksContext : DbContext
+public class CronycalContext : DbContext
 {
     public DbSet<Book> Books => Set<Book>();
 
-    public BooksContext(DbContextOptions<BooksContext> options)
+    public CronycalContext(DbContextOptions<CronycalContext> options)
         : base(options) { }
 }
