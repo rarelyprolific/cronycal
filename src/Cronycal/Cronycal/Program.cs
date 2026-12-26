@@ -1,5 +1,4 @@
 using Cronycal.Data;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cronycal
@@ -10,29 +9,20 @@ namespace Cronycal
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+            // **** Add services ****
+            var connectionString = builder.Configuration.GetConnectionString("CronycalDatabase")
                 ?? throw new InvalidOperationException(
-                    "Connection string 'DefaultConnection' not found."
+                    "Connection string 'CronycalDatabase' not found."
                 );
-            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            builder.Services.AddDbContext<BooksContext>(options =>
                 options.UseSqlite(connectionString)
             );
+
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-            builder
-                .Services.AddDefaultIdentity<IdentityUser>(options =>
-                    options.SignIn.RequireConfirmedAccount = true
-                )
-                .AddEntityFrameworkStores<ApplicationDbContext>();
-            builder.Services.AddRazorPages();
+            builder.Services.AddControllers();
 
-            var cronycalConnectionString = builder.Configuration.GetConnectionString("Cronycal")
-                ?? throw new InvalidOperationException("Connection string 'Cronycal' not found.");
-            builder.Services.AddDbContext<BooksContext>(options =>
-                options.UseSqlite(cronycalConnectionString)
-            );
-
+            // **** Build application ****
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -53,9 +43,9 @@ namespace Cronycal
 
             app.UseAuthorization();
 
-            app.MapStaticAssets();
-            app.MapRazorPages().WithStaticAssets();
+            app.MapControllers();
 
+            // **** Run application ****
             app.Run();
         }
     }
