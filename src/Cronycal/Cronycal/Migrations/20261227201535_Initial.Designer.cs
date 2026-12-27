@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Cronycal.Migrations;
 
 [DbContext(typeof(CronycalContext))]
-[Migration("20261226151024_Initial")]
-partial class _20261226151024_Initial
+[Migration("20261227201535_Initial")]
+partial class _20261227201535_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -30,14 +30,14 @@ partial class _20261226151024_Initial
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<DateOnly>("FinishedOn")
+                b.Property<DateOnly?>("FinishedOn")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("ISBN")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<DateOnly>("StartedOn")
+                b.Property<DateOnly?>("StartedOn")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("Title")

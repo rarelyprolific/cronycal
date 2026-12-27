@@ -15,7 +15,7 @@ partial class CronycalContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226151024_Initial";
+    public override string LastMigrationId => "20261227201535_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -32,14 +32,14 @@ partial class CronycalContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<DateOnly>("FinishedOn")
+                b.Property<DateOnly?>("FinishedOn")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("ISBN")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<DateOnly>("StartedOn")
+                b.Property<DateOnly?>("StartedOn")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("Title")

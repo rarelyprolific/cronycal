@@ -10,7 +10,7 @@ public class Book
 
     public string ISBN { get; set; } = "";
 
-    public DateOnly StartedOn { get; set; }
+    public DateOnly? StartedOn { get; set; }
 
-    public DateOnly FinishedOn { get; set; }
+    public DateOnly? FinishedOn { get; set; }
 }

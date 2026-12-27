@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Cronycal.Migrations;
 
 /// <inheritdoc />
-public partial class _20261226151024_Initial : Migration
+public partial class _20261227201535_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -20,8 +20,8 @@ public partial class _20261226151024_Initial : Migration
                 Title = table.Column<string>(type: "TEXT", nullable: false),
                 Author = table.Column<string>(type: "TEXT", nullable: false),
                 ISBN = table.Column<string>(type: "TEXT", nullable: false),
-                StartedOn = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                FinishedOn = table.Column<DateOnly>(type: "TEXT", nullable: false)
+                StartedOn = table.Column<DateOnly>(type: "TEXT", nullable: true),
+                FinishedOn = table.Column<DateOnly>(type: "TEXT", nullable: true)
             },
             constraints: table =>
             {

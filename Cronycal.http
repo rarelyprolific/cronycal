@@ -1,0 +1,37 @@
+@baseUrl = https://localhost:7206
+
+### Get all books
+GET {{baseUrl}}/api/books
+Accept: application/json
+
+###
+
+### Add a new book
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "isbn": "9780547928227",
+    "startedOn": "2026-12-01",
+    "finishedOn": "2026-12-20"
+}
+
+###
+
+### Update an existing book
+PUT {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+    "id": 1,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "isbn": "9780547928227",
+    "startedOn": "2026-12-01",
+    "finishedOn": "2026-12-25"
+}
+
+### Delete a book
+DELETE {{baseUrl}}/api/books/1
