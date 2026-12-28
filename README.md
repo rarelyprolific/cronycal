@@ -1,6 +1,6 @@
 # cronycal
 
-A perpetually unfinished web application to track which books I'm reading.
+A perpetually unfinished application to track which books I'm reading.
 
 > [!WARNING]
 > **This is not a real application!** It doesn't really work. It will likely
@@ -9,11 +9,9 @@ A perpetually unfinished web application to track which books I'm reading.
 
 ## Development
 
-- It should be an **ASP.NET Core 11** web API.
+- It should serve data from an **ASP.NET Core 11** web API.
 - Use **EF Core** with **SQLite** for data persistence.
-- Use **Razor Pages** for UI or possibly **Vue.js** if I want SPA behaviours.
-- Consider **Axios** as a possible alternative to plain "fetch" for AJAX requests.
-- Think about using **Tailwind CSS** for UI styling.
+- Use **Avalonia UI** for the application.
 
 ## API Specification
 
