@@ -30,7 +30,15 @@ Hosted at <https://[localurl]/openapi/v1.json> when running in development.
 
 ## EF Migrations - Cheatsheet
 
-From `cd src/Cronycal/Cronycal`:
+From `cd src/Cronycal`
+
+Using parameters
+
+```shell
+--project Cronycal.Data/Cronycal.Data.csproj --startup-project Cronycal/Cronycal.csproj
+```
+
+- Check for pending migrations: `dotnet ef migrations has-pending-model-changes`
 
 - Add migration: `dotnet ef migrations add Initial`
 

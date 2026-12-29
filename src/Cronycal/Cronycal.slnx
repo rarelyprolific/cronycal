@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Cronycal.Data/Cronycal.Data.csproj" Id="68a02b0a-7e79-499f-a771-04d260325d7a" />
   <Project Path="Cronycal.UI/Cronycal.UI.csproj" Id="c5a64dd4-6871-491b-8539-1b8f63646990" />
   <Project Path="Cronycal/Cronycal.csproj" />
 </Solution>

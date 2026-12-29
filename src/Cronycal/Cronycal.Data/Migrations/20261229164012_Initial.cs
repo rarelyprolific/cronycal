@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Cronycal.Migrations;
+namespace Cronycal.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261227201535_Initial : Migration
+public partial class _20261229164012_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

@@ -418,5 +418,5 @@ FodyWeavers.xsd
 *.msp
 
 # SQLite databases should not be committed
-src/Cronycal/Cronycal/SQLite/*
-!src/Cronycal/Cronycal/SQLite/README.md
+data/SQLite/*
+!data/SQLite/README.md
