@@ -10,13 +10,7 @@ namespace Cronycal
             var builder = WebApplication.CreateBuilder(args);
 
             // **** Add services ****
-            var connectionString = builder.Configuration.GetConnectionString("CronycalDatabase")
-                ?? throw new InvalidOperationException(
-                    "Connection string 'CronycalDatabase' not found."
-                );
-            builder.Services.AddDbContext<CronycalContext>(options =>
-                options.UseSqlite(connectionString)
-            );
+            builder.Services.AddCronycalDataDependencies(builder.Configuration);
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 

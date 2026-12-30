@@ -1,4 +1,5 @@
-﻿using Cronycal.Data;
+﻿using Cronycal.Data.Entities;
+using Cronycal.Data.Services;
 using Cronycal.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,18 +10,20 @@ namespace Cronycal.Controllers;
 [Route("api/[controller]")]
 public class BooksController : ControllerBase
 {
-    private readonly CronycalContext database;
+    private readonly IBooksService booksService;
 
-    public BooksController(CronycalContext database)
+    public BooksController(IBooksService booksService)
     {
-        this.database = database;
+        this.booksService = booksService;
     }
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<Book>>> GetBooks()
+    public async Task<ActionResult<IReadOnlyList<Models.Book>>> GetBooks()
     {
-        IReadOnlyList<Book> books = await database
-            .Books.Select(b => new Book
+        IReadOnlyList<Data.Entities.Book> books = await booksService.GetBooks();
+
+        return Ok(
+            books.Select(b => new Models.Book
             {
                 Id = b.Id,
                 Title = b.Title,
@@ -29,13 +32,11 @@ public class BooksController : ControllerBase
                 StartedOn = b.StartedOn,
                 FinishedOn = b.FinishedOn,
             })
-            .ToListAsync();
-
-        return Ok(books);
+        );
     }
 
     [HttpPost]
-    public async Task<ActionResult> AddBook(Book bookToAdd)
+    public async Task<ActionResult> AddBook(Models.Book bookToAdd)
     {
         Data.Entities.Book book = new Data.Entities.Book
         {
@@ -47,31 +48,25 @@ public class BooksController : ControllerBase
             FinishedOn = bookToAdd.FinishedOn,
         };
 
-        database.Books.Add(book);
-        await database.SaveChangesAsync();
+        await booksService.AddBook(book);
 
         return Created();
     }
 
     [HttpPut]
-    public async Task<ActionResult> UpdateBook(Book updatedBook)
+    public async Task<ActionResult> UpdateBook(Models.Book updatedBook)
     {
-        var bookToUpdate = await database
-            .Books.Where(b => b.Id == updatedBook.Id)
-            .SingleOrDefaultAsync();
-
-        if (bookToUpdate == null)
+        Data.Entities.Book book = new Data.Entities.Book
         {
-            return NotFound();
-        }
+            Id = updatedBook.Id,
+            Title = updatedBook.Title,
+            Author = updatedBook.Author,
+            ISBN = updatedBook.ISBN,
+            StartedOn = updatedBook.StartedOn,
+            FinishedOn = updatedBook.FinishedOn,
+        };
 
-        bookToUpdate.Title = updatedBook.Title;
-        bookToUpdate.Author = updatedBook.Author;
-        bookToUpdate.ISBN = updatedBook.ISBN;
-        bookToUpdate.StartedOn = updatedBook.StartedOn;
-        bookToUpdate.FinishedOn = updatedBook.FinishedOn;
-
-        await database.SaveChangesAsync();
+        await booksService.UpdateBook(book);
 
         return Ok();
     }
@@ -79,7 +74,7 @@ public class BooksController : ControllerBase
     [HttpDelete("{bookId:int}")]
     public async Task<ActionResult> DeleteBook(int bookId)
     {
-        await database.Books.Where(b => b.Id == bookId).ExecuteDeleteAsync();
+        await booksService.DeleteBook(bookId);
 
         return Ok();
     }
