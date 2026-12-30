@@ -1,13 +1,17 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Cronycal.Data.Services;
 
 namespace Cronycal;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    private readonly IBooksService booksService;
+
+    public MainWindow(IBooksService booksServices)
     {
+        this.booksService = booksServices;
         InitializeComponent();
     }
 
@@ -19,8 +23,10 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnCloseClick(object? sender, RoutedEventArgs e)
+    private async void OnCloseClick(object? sender, RoutedEventArgs e)
     {
+        var books = await this.booksService.GetBooks();
+
         Close();
     }
 }
