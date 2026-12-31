@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Platform;
 using Cronycal.Data.Entities;
 using Cronycal.Data.Services;
 using Cronycal.UI;
@@ -34,7 +35,11 @@ public partial class MainWindow : Window
     public MainWindow(IBooksService booksServices)
     {
         this.booksService = booksServices;
+
         InitializeComponent();
+
+        Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://Cronycal.UI/Assets/books.ico")));
+
         Opened += OnWindowOpened;
     }
 
