@@ -124,9 +124,9 @@ public partial class MainWindow : Window
         AuthorBox.Text = book.Author;
         ISBNBox.Text = book.ISBN;
 
-        StartedOnPicker.SelectedDate = ToDateTimeOffset(book.StartedOn);
+        StartedOnPicker.SelectedDate = ToDateTime(book.StartedOn);
 
-        FinishedOnPicker.SelectedDate = ToDateTimeOffset(book.FinishedOn);
+        FinishedOnPicker.SelectedDate = ToDateTime(book.FinishedOn);
 
         DeleteButton.IsEnabled = !isBusy;
 
@@ -372,21 +372,14 @@ public partial class MainWindow : Window
         FinishedOnPicker.SelectedDate = null;
     }
 
-    private static DateOnly? ToDateOnly(DateTimeOffset? value)
+    private static DateOnly? ToDateOnly(DateTime? value)
     {
-        return value.HasValue ? DateOnly.FromDateTime(value.Value.Date) : null;
+        return value.HasValue ? DateOnly.FromDateTime(value.Value) : null;
     }
 
-    private static DateTimeOffset? ToDateTimeOffset(DateOnly? value)
+    private static DateTime? ToDateTime(DateOnly? value)
     {
-        if (!value.HasValue)
-        {
-            return null;
-        }
-
-        var date = value.Value.ToDateTime(TimeOnly.MinValue);
-
-        return new DateTimeOffset(date, TimeSpan.Zero);
+        return value?.ToDateTime(TimeOnly.MinValue);
     }
 
     // --------------------------------------------------

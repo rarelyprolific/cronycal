@@ -62,6 +62,25 @@
       <Setter Property="Foreground" Value="#CBD5E1"/>
       <Setter Property="Margin" Value="0,0,0,6"/>
     </Style>
+
+    <!-- Date pickers -->
+    <Style Selector="CalendarDatePicker">
+      <Setter Property="Background" Value="#364152"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#526174"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+
+    <!-- Clear buttons -->
+    <Style Selector="Button.clear-date">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#CBD5E1"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
   </Window.Styles>
 
   <Grid RowDefinitions="48,*">
@@ -210,67 +229,72 @@
 
           <StackPanel Grid.Row="1"
                       Margin="0,20,0,12"
-					  Spacing="12">
-              <StackPanel>
+                      Spacing="12">
+            <StackPanel>
+              <TextBlock Classes="label"
+                         Text="TITLE"/>
+              <TextBox x:Name="TitleBox"
+                       Watermark="Book title"/>
+            </StackPanel>
 
-                <TextBlock Classes="label"
-                           Text="TITLE"/>
+            <StackPanel>
+              <TextBlock Classes="label"
+                         Text="AUTHOR"/>
+              <TextBox x:Name="AuthorBox"
+                       Watermark="Author name"/>
+            </StackPanel>
 
-                <TextBox x:Name="TitleBox"
-                         Watermark="Book title"/>
+            <StackPanel>
+              <TextBlock Classes="label"
+                         Text="ISBN"/>
+              <TextBox x:Name="ISBNBox"
+                       Watermark="ISBN (optional)"/>
+            </StackPanel>
 
-              </StackPanel>
-
-              <StackPanel>
-
-                <TextBlock Classes="label"
-                           Text="AUTHOR"/>
-
-                <TextBox x:Name="AuthorBox"
-                         Watermark="Author name"/>
-
-              </StackPanel>
-
-              <StackPanel>
-
-                <TextBlock Classes="label"
-                           Text="ISBN"/>
-
-                <TextBox x:Name="ISBNBox"
-                         Watermark="ISBN (optional)"/>
-
-              </StackPanel>
-
-              <StackPanel>
-
-                <TextBlock Classes="label"
-                           Text="STARTED READING"/>
-
-                <DatePicker x:Name="StartedOnPicker"/>
-
-                <Button Content="Clear start date"
-                        HorizontalAlignment="Left"
+            <StackPanel>
+              <TextBlock Classes="label"
+                         Text="STARTED READING"/>
+              <Grid ColumnDefinitions="*,Auto"
+                    ColumnSpacing="6">
+                <CalendarDatePicker x:Name="StartedOnPicker"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    PlaceholderText="Select start date"/>
+                <Button Grid.Column="1"
+                        Content="✕"
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        ToolTip.Tip="Clear start date"
+						Classes="clear-date"
                         Click="OnClearStartedDateClick"/>
+              </Grid>
+            </StackPanel>
 
-              </StackPanel>
+            <StackPanel>
+              <TextBlock Classes="label"
+                         Text="FINISHED READING"/>
+              <Grid ColumnDefinitions="*,Auto"
+                    ColumnSpacing="6">
+                <CalendarDatePicker x:Name="FinishedOnPicker"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    PlaceholderText="Select finish date"/>
+                <Button Grid.Column="1"
+                        Content="✕"
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        ToolTip.Tip="Clear finish date"
+						Classes="clear-date"
+						Click="OnClearFinishedDateClick"/>
+              </Grid>
+            </StackPanel>
 
-              <StackPanel>
-
-                <TextBlock Classes="label"
-                           Text="FINISHED READING"/>
-
-                <DatePicker x:Name="FinishedOnPicker"/>
-
-                <Button Content="Clear finish date"
-                        HorizontalAlignment="Left"
-                        Click="OnClearFinishedDateClick"/>
-
-              </StackPanel>
-
-              <TextBlock x:Name="ErrorText"
-                         Foreground="#F87171"
-                         TextWrapping="Wrap"
-                         IsVisible="False"/>
+            <TextBlock x:Name="ErrorText"
+                       Foreground="#F87171"
+                       TextWrapping="Wrap"
+                       IsVisible="False"/>
 
           </StackPanel>
 
