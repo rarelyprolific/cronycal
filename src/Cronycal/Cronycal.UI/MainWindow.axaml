@@ -146,7 +146,7 @@
               ColumnDefinitions="*,Auto"
               ColumnSpacing="10">
           <TextBox x:Name="SearchBox"
-                   Watermark="Search title, author or ISBN..."
+                   PlaceholderText="Search title, author or ISBN..."
                    TextChanged="OnSearchChanged"/>
           <Button Grid.Column="1"
                   Content="Refresh"
@@ -234,21 +234,21 @@
               <TextBlock Classes="label"
                          Text="TITLE"/>
               <TextBox x:Name="TitleBox"
-                       Watermark="Book title"/>
+                       PlaceholderText="Book title"/>
             </StackPanel>
 
             <StackPanel>
               <TextBlock Classes="label"
                          Text="AUTHOR"/>
               <TextBox x:Name="AuthorBox"
-                       Watermark="Author name"/>
+                       PlaceholderText="Author name"/>
             </StackPanel>
 
             <StackPanel>
               <TextBlock Classes="label"
                          Text="ISBN"/>
               <TextBox x:Name="ISBNBox"
-                       Watermark="ISBN (optional)"/>
+                       PlaceholderText="ISBN (optional)"/>
             </StackPanel>
 
             <StackPanel>

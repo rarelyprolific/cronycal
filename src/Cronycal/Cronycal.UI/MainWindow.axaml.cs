@@ -9,7 +9,11 @@ namespace Cronycal;
 
 public partial class MainWindow : Window
 {
-    private readonly IBooksService booksService;
+    private readonly IBooksService? booksService;
+    private IBooksService BooksService =>
+        booksService
+        ?? throw new InvalidOperationException("BooksService is unavailable in design mode.");
+
     private List<Book> books = [];
 
     private int? selectedBookId;
@@ -20,6 +24,13 @@ public partial class MainWindow : Window
 
     private bool isBusy;
 
+    // Used by the Avalonia designer
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    // Used by dependency injection
     public MainWindow(IBooksService booksServices)
     {
         this.booksService = booksServices;
@@ -44,7 +55,7 @@ public partial class MainWindow : Window
         {
             SetBusy(true);
 
-            books = (await booksService.GetBooks()).ToList();
+            books = (await BooksService.GetBooks()).ToList();
 
             RefreshBookList();
         }
@@ -188,11 +199,11 @@ public partial class MainWindow : Window
 
             if (selectedBookId.HasValue)
             {
-                await booksService.UpdateBook(book);
+                await BooksService.UpdateBook(book);
             }
             else
             {
-                await booksService.AddBook(book);
+                await BooksService.AddBook(book);
             }
 
             ClearForm();
@@ -238,7 +249,7 @@ public partial class MainWindow : Window
         {
             SetBusy(true);
 
-            await booksService.DeleteBook(book.Id);
+            await BooksService.DeleteBook(book.Id);
 
             ClearForm();
 
