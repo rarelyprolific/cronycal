@@ -4,9 +4,9 @@
   x:Class="Cronycal.MainWindow"
   Title="Cronycal"
   Width="1200"
-  Height="760"
+  Height="800"
   MinWidth="900"
-  MinHeight="600"
+  MinHeight="750"
   WindowStartupLocation="CenterScreen"
   WindowDecorations="None"
   Background="#1E2530"
@@ -194,7 +194,7 @@
       <Border Grid.Column="1"
               Background="#293241"
               CornerRadius="10"
-              Padding="24">
+              Padding="18">
 
         <Grid RowDefinitions="Auto,*,Auto">
           <StackPanel>
@@ -208,9 +208,9 @@
                        Margin="0,6,0,0"/>
           </StackPanel>
 
-          <ScrollViewer Grid.Row="1"
-                        Margin="0,28,0,20">
-            <StackPanel Spacing="18">
+          <StackPanel Grid.Row="1"
+                      Margin="0,20,0,12"
+					  Spacing="12">
               <StackPanel>
 
                 <TextBlock Classes="label"
@@ -272,14 +272,11 @@
                          TextWrapping="Wrap"
                          IsVisible="False"/>
 
-            </StackPanel>
-
-          </ScrollViewer>
+          </StackPanel>
 
           <!-- Actions -->
-
           <StackPanel Grid.Row="2"
-                      Spacing="10">
+                      Spacing="6">
 
             <Button x:Name="SaveButton"
                     Classes="primary"
@@ -300,7 +297,6 @@
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
                     Click="OnClearFormClick"/>
-
           </StackPanel>
 
         </Grid>
