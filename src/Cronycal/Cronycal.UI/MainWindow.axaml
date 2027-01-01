@@ -180,7 +180,7 @@
                     GridLinesVisibility="None"
                     Background="Transparent"
                     BorderThickness="0"
-                    RowHeight="48"
+                    RowHeight="41"
                     HeadersVisibility="Column"
                     SelectionChanged="OnBookSelectionChanged">
             <DataGrid.Columns>

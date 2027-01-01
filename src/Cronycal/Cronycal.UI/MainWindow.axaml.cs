@@ -11,6 +11,7 @@ namespace Cronycal;
 public partial class MainWindow : Window
 {
     private readonly IBooksService? booksService;
+
     private IBooksService BooksService =>
         booksService
         ?? throw new InvalidOperationException("BooksService is unavailable in design mode.");
@@ -21,7 +22,7 @@ public partial class MainWindow : Window
 
     private int currentPage = 1;
 
-    private const int PageSize = 20;
+    private const int PageSize = 11;
 
     private bool isBusy;
 
@@ -100,7 +101,18 @@ public partial class MainWindow : Window
 
         BooksGrid.ItemsSource = page;
 
-        BookCountText.Text = $"{filtered.Count} books";
+        var finishedCount = filtered.Count(book => book.FinishedOn.HasValue);
+
+        var readingCount = filtered.Count(book =>
+            !book.FinishedOn.HasValue && book.StartedOn.HasValue
+        );
+
+        var notStartedCount = filtered.Count(book =>
+            !book.FinishedOn.HasValue && !book.StartedOn.HasValue
+        );
+
+        BookCountText.Text =
+            $"{filtered.Count} books (Reading {readingCount}, Not started {notStartedCount}, Finished {finishedCount})";
 
         PageText.Text = $"Page {currentPage} of {totalPages}";
 
